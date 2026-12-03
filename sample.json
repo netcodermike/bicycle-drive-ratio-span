@@ -1,0 +1,15 @@
+{
+  "chainrings": [
+    32,
+    48
+  ],
+  "sprockets": [
+    12,
+    16,
+    18,
+    24,
+    30
+  ],
+  "wheel_circumference_m": 2.1,
+  "cadence_rpm": 90
+}
