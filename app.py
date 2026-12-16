@@ -59,6 +59,7 @@ def compare(document):
     return {
         "combination_count": len(front) * len(rear),
         "distinct_ratios": len(rows),
+        "duplicate_combinations": len(front) * len(rear) - len(rows),
         "gear_range_pct": round(100 * float(max(combinations) / min(combinations)), 3),
         "ratios": rows,
     }
@@ -102,7 +103,7 @@ def cli():
         raise ValueError(f"invalid JSON number {token}")
 
     try:
-        data = json.loads(args.input.read_text(encoding="utf-8"), parse_float=Decimal,
+        data = json.loads(args.input.read_text(encoding="utf-8-sig"), parse_float=Decimal,
                           parse_constant=invalid_number, object_pairs_hook=unique_object)
         result = compare(data)
     except (OSError, ValueError, DecimalException, OverflowError) as error:

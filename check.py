@@ -46,3 +46,26 @@ rejects({"chainrings": [30], "sprockets": [0]})
 rejects({"chainrings": [30], "sprockets": [15], "cadence_rpm": 60})
 
 print("Sample and edge cases passed.")
+
+
+def check_duplicate_combinations():
+    import json
+    from pathlib import Path
+    import subprocess
+    import sys
+    from tempfile import TemporaryDirectory
+
+    folder = Path(__file__).resolve().parent
+    data = json.loads((folder / "sample.json").read_text(encoding="utf-8"))
+    data["chainrings"] = [20, 40]
+    data["sprockets"] = [10, 20]
+    with TemporaryDirectory() as temp:
+        path = Path(temp) / "case.json"
+        path.write_text(json.dumps(data), encoding="utf-8-sig")
+        result = subprocess.run([sys.executable, "app.py", str(path), "--json"], cwd=folder,
+                                check=True, capture_output=True, timeout=30)
+        report = json.loads(result.stdout)
+        assert report["duplicate_combinations"] == 1, report
+
+
+check_duplicate_combinations()
